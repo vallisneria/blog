@@ -1,0 +1,14 @@
+# 해시된 번들
+/_app/immutable/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# HTML 페이지
+/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# RSS / 사이트맵
+/rss.xml
+  Cache-Control: public, max-age=3600
+
+/sitemap.xml
+  Cache-Control: public, max-age=3600

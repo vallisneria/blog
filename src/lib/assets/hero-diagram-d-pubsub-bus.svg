@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <pattern id="dots" patternUnits="userSpaceOnUse" width="8" height="8">
+      <circle cx="1" cy="1" r="1" style="fill:var(--blueprint-soft)"></circle>
+    </pattern>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"></path>
+    </marker>
+    <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" style="fill:var(--orange)"></path>
+    </marker>
+  </defs>
+
+  <rect x="30" y="30" width="440" height="440" fill="none" style="stroke:var(--accent)"></rect>
+  <line x1="30" y1="250" x2="470" y2="250" stroke-dasharray="6 4" style="stroke:var(--blueprint)"></line>
+  <line x1="250" y1="30" x2="250" y2="470" stroke-dasharray="6 4" style="stroke:var(--blueprint)"></line>
+  <g font-family="IBM Plex Mono" font-size="11" style="fill:var(--ink)">
+    <text x="254" y="44" style="fill:var(--blueprint)">+ y</text>
+  </g>
+  <g>
+
+    <g>
+      <rect x="60" y="90" width="110" height="60" style="fill:var(--bg);stroke:var(--ink)"></rect>
+      <text x="115" y="122" text-anchor="middle" font-family="EB Garamond" font-style="italic" font-size="20" style="fill:var(--ink)">producer</text>
+      <text x="115" y="142" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" style="fill:var(--accent)">A1 · api</text>
+    </g>
+
+    <g>
+      <rect x="60" y="200" width="110" height="60" style="fill:var(--bg);stroke:var(--ink)"></rect>
+      <text x="115" y="232" text-anchor="middle" font-family="EB Garamond" font-style="italic" font-size="20" style="fill:var(--ink)">producer</text>
+      <text x="115" y="252" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" style="fill:var(--accent)">A2 · cron</text>
+    </g>
+
+    <g>
+      <rect x="60" y="310" width="110" height="60" style="fill:var(--bg);stroke:var(--ink)"></rect>
+      <text x="115" y="342" text-anchor="middle" font-family="EB Garamond" font-style="italic" font-size="20" style="fill:var(--ink)">producer</text>
+      <text x="115" y="362" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" style="fill:var(--accent)">A3 · webhook</text>
+    </g>
+    <g>
+      <rect x="215" y="90" width="70" height="280" fill="url(#dots)" style="stroke:var(--ink)"></rect>
+      <text x="250" y="230" text-anchor="middle" font-family="EB Garamond" font-style="italic" font-size="22" style="fill:var(--ink)">bus</text>
+      <text x="250" y="250" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" style="fill:var(--accent)">B0 · nats</text>
+    </g>
+
+    <g>
+      <rect x="330" y="90" width="130" height="60" style="fill:var(--bg);stroke:var(--ink)"></rect>
+      <text x="395" y="122" text-anchor="middle" font-family="EB Garamond" font-style="italic" font-size="20" style="fill:var(--ink)">consumer</text>
+      <text x="395" y="142" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" style="fill:var(--accent)">C1 · mailer</text>
+    </g>
+
+    <g>
+      <rect x="330" y="200" width="130" height="60" style="fill:var(--bg);stroke:var(--ink)"></rect>
+      <text x="395" y="232" text-anchor="middle" font-family="EB Garamond" font-style="italic" font-size="20" style="fill:var(--ink)">consumer</text>
+      <text x="395" y="252" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" style="fill:var(--accent)">C2 · indexer</text>
+    </g>
+
+    <g>
+      <rect x="330" y="310" width="130" height="60" style="fill:var(--bg);stroke:var(--ink)"></rect>
+      <text x="395" y="342" text-anchor="middle" font-family="EB Garamond" font-style="italic" font-size="20" style="fill:var(--ink)">consumer</text>
+      <text x="395" y="362" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" style="fill:var(--accent)">C3 · billing</text>
+    </g>
+    <line x1="170" y1="120" x2="212" y2="120" marker-end="url(#ar)" style="stroke:var(--accent)"></line>
+    <line x1="170" y1="230" x2="212" y2="230" marker-end="url(#ar)" style="stroke:var(--accent)"></line>
+    <line x1="170" y1="340" x2="212" y2="340" marker-end="url(#ar)" style="stroke:var(--accent)"></line>
+    <line x1="288" y1="120" x2="327" y2="120" marker-end="url(#ar)" style="stroke:var(--accent)"></line>
+    <line x1="288" y1="230" x2="327" y2="230" marker-end="url(#ar)" style="stroke:var(--accent)"></line>
+    <line x1="288" y1="340" x2="327" y2="340" marker-end="url(#ar2)" style="stroke:var(--orange)"></line>
+
+    <g fill="none" style="stroke:var(--ink)">
+      <line x1="478" y1="100" x2="478" y2="410"></line>
+      <line x1="473" y1="100" x2="483" y2="100"></line>
+      <line x1="473" y1="410" x2="483" y2="410"></line>
+    </g>
+    <g font-family="IBM Plex Mono" font-size="11" style="fill:var(--ink)">
+      <text x="490" y="258" transform="rotate(90 490 258)" text-anchor="middle">h = 310px</text>
+      <text x="395" y="395" text-anchor="middle" style="fill:var(--orange)">retry</text>
+      <text x="250" y="495" text-anchor="middle" font-family="EB Garamond" font-style="italic" font-size="14" style="fill:var(--accent)">fig. iv — a bus, more or less</text>
+    </g>
+  </g>
+</svg>
