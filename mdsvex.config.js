@@ -6,43 +6,28 @@ import { escapeSvelte } from 'mdsvex';
 const mdsvexOptions = {
   remarkPlugins: [remarkGfm],
   highlight: {
-    highlighter: async (code, lang = "text") => {
+    highlighter: async (code, lang = 'text') => {
       const shiki = await getSingletonHighlighter({
-        themes: ["light-plus", "dark-plus"],
-        langs: [
-          "js",
-          "ts",
-          "svelte",
-          "bash",
-          "json",
-          "html",
-          "css",
-          "md",
-          "diff",
-          "python"
-        ]
+        themes: ['light-plus', 'dark-plus'],
+        langs: ['js', 'ts', 'svelte', 'bash', 'json', 'html', 'css', 'md', 'diff', 'python']
       });
 
       const loaded = shiki.getLoadedLanguages();
       if (!loaded.includes(lang)) {
-        lang = "text";
+        lang = 'text';
       }
-
 
       let html = shiki.codeToHtml(code, {
         lang,
-        themes: { light: "light-plus", dark: "dark-plus" },
-        structure: "classic",
+        themes: { light: 'light-plus', dark: 'dark-plus' },
+        structure: 'classic'
       });
 
       return escapeSvelte(html);
-
     }
   },
   extensions: ['.md', '.svx'],
-  smartypants: {
-    dashes: 'oldschool'
-  }
+  smartypants: false
 };
 
 export default mdsvexOptions;

@@ -1,6 +1,6 @@
 <script lang="ts">
 	let { data } = $props();
-	const Content = data.content;
+	const Content = $derived(data.content);
 </script>
 
 <svelte:head>
@@ -41,7 +41,7 @@
 		font-family: var(--mono);
 		display: flex;
 		flex-direction: row;
-		gap: 0.2rem;
+		gap: 0.6rem;
 	}
 
 	.tag {

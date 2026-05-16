@@ -5,12 +5,13 @@ export interface PostMeta {
   excerpt?: string;
   tags?: string[];
 }
+
 export interface Post extends PostMeta {
   content: any;
 }
 
 export async function getAllPosts(): Promise<PostMeta[]> {
-  const modules = import.meta.glob('/content/posts/*.md', { eager: true });
+  const modules = import.meta.glob<{ default: unknown, metadata: PostMeta }>('/content/posts/*.md', { eager: true });
 
   const posts: PostMeta[] = [];
   for (const path in modules) {
