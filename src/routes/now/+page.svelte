@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	import PageTitle from '$lib/components/PageTitle.svelte';
 </script>
 
@@ -9,6 +9,3 @@
 </svelte:head>
 
 <PageTitle title="Now." description="일상을 기록합니다." />
-
-<style>
-</style>

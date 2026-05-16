@@ -1,10 +1,10 @@
 <script lang="ts">
-	interface PageTitle {
+	interface PageTitleProps {
 		title: string;
 		description?: string;
 	}
 
-	const { title, description }: PageTitle = $props();
+	const { title, description }: PageTitleProps = $props();
 </script>
 
 <hgroup>
