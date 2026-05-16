@@ -23,6 +23,10 @@
 		border-bottom: 1px solid var(--blueprint);
 	}
 
+	header a {
+		color: inherit;
+	}
+
 	header nav {
 		display: flex;
 		gap: 1.5rem;
