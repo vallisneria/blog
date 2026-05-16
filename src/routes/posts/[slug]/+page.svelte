@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Prose from '$lib/components/Prose.svelte';
+
 	let { data } = $props();
 	const Content = $derived(data.content);
 </script>
@@ -10,7 +12,7 @@
 <article>
 	<header>
 		<h1>{data.meta.title}</h1>
-		<time datetime={data.meta.date}>{data.meta.date.split('T')[0]}</time>
+		<time datetime={data.meta.date}>{data.meta.date}</time>
 
 		<div class="tag-container">
 			{#each data.meta.tags ?? [] as tag (tag)}
@@ -21,7 +23,9 @@
 
 	<hr />
 
-	<Content />
+	<Prose>
+		<Content />
+	</Prose>
 </article>
 
 <style>

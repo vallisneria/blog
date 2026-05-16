@@ -21,7 +21,7 @@
 		{#each data.posts as post (post.slug)}
 			<tr>
 				<td class="date">
-					<time datetime={post.date}>{post.date.split('T')[0]}</time>
+					<time datetime={post.date}>{post.date}</time>
 				</td>
 				<td>
 					<a href={resolve(`/posts/${post.slug}`)}>{post.title}</a>

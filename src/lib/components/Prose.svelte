@@ -1,11 +1,11 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	interface Prose {
+	interface ProseProps {
 		children: Snippet;
 	}
 
-	const { children }: Prose = $props();
+	const { children }: ProseProps = $props();
 </script>
 
 <div class="prose">
