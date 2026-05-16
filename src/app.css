@@ -5,63 +5,63 @@
 *,
 *::before,
 *::after {
-    box-sizing: border-box;
+	box-sizing: border-box;
 }
 
 body {
-    display: flex;
-    flex-direction: column;
-    min-height: 100dvh;
+	display: flex;
+	flex-direction: column;
+	min-height: 100dvh;
 
-    margin: 0;
-    padding: 0;
+	margin: 0;
+	padding: 0;
 
-    font-family: var(--serif);
-    color: var(--ink);
-    background: var(--bg);
-    background-image:
-        linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px),
-        linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px);
-    background-size:
-        20px 20px,
-        20px 20px,
-        100px 100px,
-        100px 100px;
+	font-family: var(--serif);
+	color: var(--ink);
+	background: var(--bg);
+	background-image:
+		linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+		linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px),
+		linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+		linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px);
+	background-size:
+		20px 20px,
+		20px 20px,
+		100px 100px,
+		100px 100px;
 
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
 }
 
 img,
 svg {
-    display: block;
-    max-width: 100%;
+	display: block;
+	max-width: 100%;
 }
 
 a {
-    color: var(--accent);
+	color: var(--accent);
 }
 
 hr {
-    border: 0;
-    border-top: 1px dashed var(--blueprint);
-    margin-block: 2rem;
+	border: 0;
+	border-top: 1px dashed var(--blueprint);
+	margin-block: 2rem;
 }
 
 /* Design tokens */
 :root {
-    --bg: #f8f9fb;
-    --ink: #0e2540;
-    --blueprint: #6f9bc8;
-    --blueprint-soft: #b9cee3;
-    --accent: #3a6ea8;
-    --orange: #c24b3a;
-    --grid-minor: rgba(111, 155, 200, 0.07);
-    --grid-major: rgba(111, 155, 200, 0.13);
+	--bg: #f8f9fb;
+	--ink: #0e2540;
+	--blueprint: #6f9bc8;
+	--blueprint-soft: #b9cee3;
+	--accent: #3a6ea8;
+	--orange: #c24b3a;
+	--grid-minor: rgba(111, 155, 200, 0.07);
+	--grid-major: rgba(111, 155, 200, 0.13);
 
-    --serif: 'EB Garamond', 'Noto Serif KR', serif;
-    --mono: 'IBM Plex Mono', monospace;
+	--serif: 'EB Garamond', 'Noto Serif KR', serif;
+	--mono: 'IBM Plex Mono', monospace;
 }
