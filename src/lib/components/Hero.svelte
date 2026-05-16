@@ -1,11 +1,11 @@
 <script lang="ts">
-	import Diagram from '$lib/components/Diagram.svelte';
+	import Figure from '$lib/components/figure/Figure.svelte';
 </script>
 
 <section class="hero">
 	<h1 class="hero-text">Slow<br />Notes.</h1>
 	<div class="hero-image">
-		<Diagram />
+		<Figure category="hero" />
 	</div>
 </section>
 
