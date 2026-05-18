@@ -15,7 +15,7 @@
 
 	const FIGURE_LIST: Record<FigureCategory, string[]> = {
 		hero: Object.values(
-			import.meta.glob<string>(['./assets/hero/*.svg', '!./assets/hero/_*'], {
+			import.meta.glob<string>(['./assets/hero/*.svg', '!./assets/hero/_*.svg'], {
 				query: '?raw',
 				import: 'default',
 				eager: true
