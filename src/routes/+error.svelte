@@ -25,16 +25,26 @@
 	}
 
 	.text {
-		flex: 1;
+		flex: 1 1 0;
 	}
 
 	.image {
-		flex: 1;
+		flex: 1 1 0;
+		width: 100%;
+		max-width: 500px;
 	}
 
 	a.go-to-home {
 		color: inherit;
 		text-decoration: none;
 		font-family: var(--mono);
+	}
+
+	@media screen and (max-width: 500px) {
+		.container {
+			min-height: auto;
+			flex-direction: column;
+			align-items: flex-start;
+		}
 	}
 </style>
