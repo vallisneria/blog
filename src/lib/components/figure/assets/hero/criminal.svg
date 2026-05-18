@@ -44,7 +44,7 @@
     <g>
         <line x1="270" y1="420" x2="430" y2="420" style="stroke:var(--accent)"></line>
         <text x="270" y="440" text-align="left" text-anchor="start" font-family="IBM Plex Mono" font-size="12" style="fill:var(--accent)">
-            conclusion: <tspan fill="var(--orange)">Straftat</tspan>
+            conclusion: <tspan fill="var(--orange)" font-weight="bold">Straftat</tspan>
         </text>
 
     </g>
