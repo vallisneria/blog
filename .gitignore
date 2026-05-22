@@ -24,3 +24,8 @@ vite.config.ts.timestamp-*
 
 # claude code 산출물
 docs/superpowers
+
+# Editor settings
+.vscode/
+.idea/
+.zed/
