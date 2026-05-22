@@ -1,65 +1,64 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" preserveAspectRatio="xMidYMid meet">
   <defs>
     <pattern id="dots" patternUnits="userSpaceOnUse" width="8" height="8">
-      <circle cx="1" cy="1" r="1" style="fill:var(--blueprint-soft)"></circle>
+      <circle cx="1" cy="1" r="1" fill="var(--blueprint-soft)"></circle>
     </pattern>
     <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"></path>
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"></path>
     </marker>
     <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0,0 L10,5 L0,10 z" style="fill:var(--orange)"></path>
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--orange)"></path>
     </marker>
   </defs>
 
-  <rect x="30" y="30" width="440" height="440" fill="none" style="stroke:var(--accent)"></rect>
-  <line x1="30" y1="250" x2="470" y2="250" stroke-dasharray="6 4" style="stroke:var(--blueprint)"></line>
-  <line x1="250" y1="30" x2="250" y2="470" stroke-dasharray="6 4" style="stroke:var(--blueprint)"></line>
-  <g font-family="IBM Plex Mono" font-size="11" style="fill:var(--ink)">
-    <text x="254" y="44" style="fill:var(--blueprint)">+ y</text>
+  <rect x="30" y="30" width="440" height="440" fill="none" stroke="var(--accent)"></rect>
+  <line x1="30" y1="250" x2="470" y2="250" stroke-dasharray="6 4" stroke="var(--blueprint)"></line>
+  <line x1="250" y1="30" x2="250" y2="470" stroke-dasharray="6 4" stroke="var(--blueprint)"></line>
+  <g font-family="var(--mono)" font-size="11" fill="var(--ink)">
+    <text x="254" y="44" fill="var(--blueprint)">+ y</text>
   </g>
   <g>
     <g>
-      <rect x="210" y="90" width="80" height="50" style="fill:var(--bg);stroke:var(--ink)"></rect>
-      <text x="250" y="120" text-anchor="middle" font-family="EB Garamond" font-style="italic" font-size="18" style="fill:var(--ink)">&lt;App/&gt;</text>
+      <rect x="210" y="90" width="80" height="50" fill="var(--bg)" stroke="var(--ink)"></rect>
+      <text x="250" y="120" text-anchor="middle" font-family="var(--serif)" font-style="italic" font-size="18" fill="var(--ink)">&lt;App/&gt;</text>
     </g>
 
     <g>
-      <rect x="60" y="200" width="110" height="50" style="fill:var(--bg);stroke:var(--ink)"></rect>
-      <text x="115" y="227" text-anchor="middle" font-family="EB Garamond" font-style="italic" font-size="20" style="fill:var(--ink)">&lt;Table/&gt;</text>
-      <text x="115" y="242" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" style="fill:var(--accent)">A1</text>
+      <rect x="60" y="200" width="110" height="50" fill="var(--bg)" stroke="var(--ink)"></rect>
+      <text x="115" y="227" text-anchor="middle" font-family="var(--serif)" font-style="italic" font-size="20" fill="var(--ink)">&lt;Table/&gt;</text>
+      <text x="115" y="242" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--accent)">A1</text>
     </g>
 
     <g>
-      <rect x="195" y="200" width="110" height="50" style="fill:var(--bg);stroke:var(--ink)"></rect>
-      <text x="250" y="227" text-anchor="middle" font-family="EB Garamond" font-style="italic" font-size="20" style="fill:var(--ink)">&lt;Tree/&gt;</text>
-      <text x="250" y="242" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" style="fill:var(--accent)">A2</text>
+      <rect x="195" y="200" width="110" height="50" fill="var(--bg)" stroke="var(--ink)"></rect>
+      <text x="250" y="227" text-anchor="middle" font-family="var(--serif)" font-style="italic" font-size="20" fill="var(--ink)">&lt;Tree/&gt;</text>
+      <text x="250" y="242" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--accent)">A2</text>
     </g>
 
     <g>
-      <rect x="330" y="200" width="110" height="50" style="fill:var(--bg);stroke:var(--ink)"></rect>
-      <text x="385" y="227" text-anchor="middle" font-family="EB Garamond" font-style="italic" font-size="20" style="fill:var(--ink)">&lt;Cmd/&gt;</text>
-      <text x="385" y="242" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" style="fill:var(--accent)">A3</text>
+      <rect x="330" y="200" width="110" height="50" fill="var(--bg)" stroke="var(--ink)"></rect>
+      <text x="385" y="227" text-anchor="middle" font-family="var(--serif)" font-style="italic" font-size="20" fill="var(--ink)">&lt;Cmd/&gt;</text>
+      <text x="385" y="242" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--accent)">A3</text>
     </g>
 
     <g>
-      <rect x="60" y="320" width="110" height="40" fill="url(#dots)" style="stroke:var(--ink)"></rect>
-      <text x="115" y="342" text-anchor="middle" font-family="EB Garamond" font-style="italic" font-size="20" style="fill:var(--ink)">Row</text>
-
-    </g>
-
-    <g>
-      <rect x="195" y="320" width="110" height="40" fill="url(#dots)" style="stroke:var(--ink)"></rect>
-      <text x="250" y="342" text-anchor="middle" font-family="EB Garamond" font-style="italic" font-size="20" style="fill:var(--ink)">Node</text>
+      <rect x="60" y="320" width="110" height="40" fill="url(#dots)" stroke="var(--ink)"></rect>
+      <text x="115" y="342" text-anchor="middle" font-family="var(--serif)" font-style="italic" font-size="20" fill="var(--ink)">Row</text>
 
     </g>
 
     <g>
-      <rect x="330" y="320" width="110" height="40" fill="url(#dots)" style="stroke:var(--ink)"></rect>
-      <text x="385" y="342" text-anchor="middle" font-family="EB Garamond" font-style="italic" font-size="20" style="fill:var(--ink)">Item</text>
+      <rect x="195" y="320" width="110" height="40" fill="url(#dots)" stroke="var(--ink)"></rect>
+      <text x="250" y="342" text-anchor="middle" font-family="var(--serif)" font-style="italic" font-size="20" fill="var(--ink)">Node</text>
 
     </g>
-    <g fill="none" style="stroke:var(--accent)">
+
+    <g>
+      <rect x="330" y="320" width="110" height="40" fill="url(#dots)" stroke="var(--ink)"></rect>
+      <text x="385" y="342" text-anchor="middle" font-family="var(--serif)" font-style="italic" font-size="20" fill="var(--ink)">Item</text>
+
+    </g>
+    <g fill="none" stroke="var(--accent)">
       <line x1="250" y1="140" x2="115" y2="200"></line>
       <line x1="250" y1="140" x2="250" y2="200"></line>
       <line x1="250" y1="140" x2="385" y2="200"></line>
@@ -68,15 +67,15 @@
       <line x1="385" y1="250" x2="385" y2="320" stroke-dasharray="3 3"></line>
     </g>
 
-    <g fill="none" style="stroke:var(--ink)">
+    <g fill="none" stroke="var(--ink)">
       <line x1="478" y1="100" x2="478" y2="410"></line>
       <line x1="473" y1="100" x2="483" y2="100"></line>
       <line x1="473" y1="410" x2="483" y2="410"></line>
     </g>
-    <g font-family="IBM Plex Mono" font-size="11" style="fill:var(--ink)">
+    <g font-family="var(--mono)" font-size="11" fill="var(--ink)">
       <text x="490" y="258" transform="rotate(90 490 258)" text-anchor="middle">h = 310px</text>
 
-      <text x="250" y="495" text-anchor="middle" font-family="EB Garamond" font-style="italic" font-size="14" style="fill:var(--accent)">fig. v — a component tree</text>
+      <text x="250" y="495" text-anchor="middle" font-family="var(--serif)" font-style="italic" font-size="14" fill="var(--accent)">fig. v — a component tree</text>
     </g>
   </g>
 </svg>
