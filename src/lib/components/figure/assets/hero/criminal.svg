@@ -19,7 +19,7 @@
   </g>
   <g>
 
-    <g>
+    <g transform="translate(0 -10)">
       <rect x="60" y="100" width="200" height="70" fill="var(--bg)" stroke="var(--ink)"></rect>
       <text x="160" y="137" text-align="center" text-anchor="middle" font-family="var(--serif)" font-style="italic" font-size="20" fill="var(--ink)">Tatbestand</text>
       <text x="160" y="162" text-align="center" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--accent)">act · intent · causation</text>
@@ -27,21 +27,21 @@
       <text x="270" y="162" text-anchor="start" font-family="var(--mono)" font-size="10" fill="var(--accent)">A1 · fulfilled</text>
     </g>
 
-    <g>
+    <g transform="translate(0 -10)">
       <rect x="60" y="220" width="200" height="70" fill="var(--bg)" stroke="var(--ink)"></rect>
       <text x="160" y="257" text-align="center" text-anchor="middle" font-family="var(--serif)" font-style="italic" font-size="20" fill="var(--ink)">Rechtswidrigkeit</text>
       <text x="160" y="282" text-align="center" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--accent)">justification · necessity</text>
       <text x="270" y="282" text-align="center" text-anchor="start" font-family="var(--mono)" font-size="10" fill="var(--accent)">A2 · not justified</text>
     </g>
 
-    <g>
+    <g transform="translate(0 -10)">
       <rect x="60" y="340" width="200" height="70" fill="url(#dots)" stroke="var(--ink)"></rect>
       <text x="160" y="377" text-align="center" text-anchor="middle" font-family="var(--serif)" font-style="italic" font-size="20" fill="var(--ink)">Schuld</text>
       <text x="160" y="402" text-align="center" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--accent)">capacity · excuse</text>
       <text x="270" y="402" text-align="center" text-anchor="start" font-family="var(--mono)" font-size="10" fill="var(--accent)">A3 · culpable</text>
     </g>
 
-    <g>
+    <g transform="translate(0 -10)">
         <line x1="270" y1="420" x2="430" y2="420" stroke="var(--accent)"></line>
         <text x="270" y="440" text-align="left" text-anchor="start" font-family="var(--mono)" font-size="12" fill="var(--accent)">
             conclusion: <tspan fill="var(--orange)" font-weight="bold">Straftat</tspan>
@@ -49,8 +49,8 @@
 
     </g>
 
-    <line x1="160" y1="170" x2="160" y2="216" marker-end="url(#ar)" stroke="var(--accent)"></line>
-    <line x1="160" y1="290" x2="160" y2="336" marker-end="url(#ar)" stroke="var(--accent)"></line>
+    <line x1="160" y1="170" x2="160" y2="216" marker-end="url(#ar)" stroke="var(--accent)" transform="translate(0 -10)"></line>
+    <line x1="160" y1="290" x2="160" y2="336" marker-end="url(#ar)" stroke="var(--accent)" transform="translate(0 -10)"></line>
 
     <g fill="none" stroke="var(--ink)">
       <line x1="478" y1="100" x2="478" y2="410"></line>
