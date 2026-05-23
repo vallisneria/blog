@@ -9,6 +9,7 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
+	<link rel="alternate" type="application/rss+xml" title="Vallisneria" href="/rss.xml" />
 </svelte:head>
 
 <LayoutHeader />
