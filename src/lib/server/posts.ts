@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
-import type { Component } from 'svelte';
+import { extractFrontmatter, markdownToHtml } from '$lib/server/markdown';
 
-/** `.md` frontmatter 파싱 직후의 원본 형태. date는 js-yaml이 Date로 파싱할 수 있어 `string | Date`. */
+/** `.md` frontmatter 파싱 직후의 원본 형태. date는 YAML 파서가 Date로 줄 수 있어 `string | Date`. */
 export interface PostFrontmatter {
 	title: string;
 	date: string | Date;
@@ -20,19 +20,23 @@ export interface PostMeta {
 }
 
 export interface LoadedPost {
-	content: Component;
+	html: string;
 	meta: PostMeta;
 }
 
 // 콘텐츠 디렉토리에 대한 단일 진입점. 라우트에서 직접 import.meta.glob을 호출하지 않도록 이 모듈에 집중시킨다.
-// eager: 목록 페이지에서 메타데이터만 즉시 필요할 때.
-// lazy: 단일 글 페이지에서 본문 컴포넌트를 코드 스플리팅 친화적으로 로드할 때.
-const eagerPosts = import.meta.glob<{ metadata: PostFrontmatter }>('/content/posts/*.md', {
+// `?raw`로 마크다운 원문을 받아 markdown.ts 파이프라인에서 frontmatter/HTML로 변환한다.
+// eager: 목록 페이지에서 모든 글의 frontmatter가 즉시 필요할 때.
+// lazy: 단일 글 페이지에서 본문까지 변환할 글 하나만 로드할 때.
+const eagerPosts = import.meta.glob('/content/posts/*.md', {
+	query: '?raw',
+	import: 'default',
 	eager: true
-});
-const lazyPosts = import.meta.glob<{ default: Component; metadata: PostFrontmatter }>(
-	'/content/posts/*.md'
-);
+}) as Record<string, string>;
+const lazyPosts = import.meta.glob('/content/posts/*.md', {
+	query: '?raw',
+	import: 'default'
+}) as Record<string, () => Promise<string>>;
 
 function pathToSlug(path: string): string {
 	return path.split('/').pop()!.replace('.md', '');
@@ -44,8 +48,7 @@ function isHidden(metadata: PostFrontmatter): boolean {
 }
 
 export function normalizeFrontmatter(frontmatter: PostFrontmatter, slug: string): PostMeta {
-	// mdsvex가 compile-time에 Date를 ISO 문자열로 직렬화하므로 런타임에서는 보통 string으로 들어오지만,
-	// 타입상 Date 가능성도 닫아두지 않음. 어느 쪽이든 앞 10자(YYYY-MM-DD)만 취함.
+	// YAML 파서가 날짜를 Date로 줄 수도, string으로 줄 수도 있어 어느 쪽이든 앞 10자(YYYY-MM-DD)만 취함.
 	const isoString =
 		frontmatter.date instanceof Date ? frontmatter.date.toISOString() : frontmatter.date;
 	return {
@@ -58,14 +61,16 @@ export function normalizeFrontmatter(frontmatter: PostFrontmatter, slug: string)
 }
 
 export async function getAllPosts(): Promise<PostMeta[]> {
-	const posts: PostMeta[] = [];
-	for (const path in eagerPosts) {
-		const { metadata } = eagerPosts[path];
-		if (isHidden(metadata)) continue;
-		posts.push(normalizeFrontmatter(metadata, pathToSlug(path)));
-	}
-	posts.sort((a, b) => b.date.localeCompare(a.date));
-	return posts;
+	const parsed = await Promise.all(
+		Object.entries(eagerPosts).map(async ([path, raw]) => ({
+			frontmatter: await extractFrontmatter<PostFrontmatter>(raw),
+			slug: pathToSlug(path)
+		}))
+	);
+	return parsed
+		.filter(({ frontmatter }) => !isHidden(frontmatter))
+		.map(({ frontmatter, slug }) => normalizeFrontmatter(frontmatter, slug))
+		.sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export async function loadPost(slug: string): Promise<LoadedPost> {
@@ -73,12 +78,12 @@ export async function loadPost(slug: string): Promise<LoadedPost> {
 	if (!loader) {
 		throw error(404, 'Post not found');
 	}
-	const post = await loader();
-	if (isHidden(post.metadata)) {
+	const { html, frontmatter } = await markdownToHtml<PostFrontmatter>(await loader());
+	if (isHidden(frontmatter)) {
 		throw error(404, 'Post not found');
 	}
 	return {
-		content: post.default,
-		meta: normalizeFrontmatter(post.metadata, slug)
+		html,
+		meta: normalizeFrontmatter(frontmatter, slug)
 	};
 }

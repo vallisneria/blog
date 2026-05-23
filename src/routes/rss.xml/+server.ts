@@ -1,4 +1,4 @@
-import { getAllPosts, type PostMeta } from '$lib/posts';
+import { getAllPosts, type PostMeta } from '$lib/server/posts';
 import { SITE_URL } from '$lib/config';
 
 export const prerender = true;
