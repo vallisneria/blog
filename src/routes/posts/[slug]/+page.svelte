@@ -1,8 +1,7 @@
 <script lang="ts">
-	import Prose from '$lib/components/Prose.svelte';
+	import PostProse from '$lib/components/PostProse.svelte';
 
 	let { data } = $props();
-	const Content = $derived(data.content);
 </script>
 
 <svelte:head>
@@ -23,9 +22,7 @@
 
 	<hr />
 
-	<Prose>
-		<Content />
-	</Prose>
+	<PostProse html={data.html} />
 </article>
 
 <style>
