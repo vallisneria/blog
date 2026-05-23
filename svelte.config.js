@@ -1,6 +1,4 @@
-import { mdsvex } from 'mdsvex';
 import adapter from '@sveltejs/adapter-static';
-import mdsvexConfig from './mdsvex.config.js';
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
@@ -14,8 +12,8 @@ const config = {
 			relative: false
 		}
 	},
-	preprocess: [mdsvex(mdsvexConfig)],
-	extensions: ['.svelte', ...mdsvexConfig.extensions]
+	preprocess: [],
+	extensions: ['.svelte']
 };
 
 export default config;
