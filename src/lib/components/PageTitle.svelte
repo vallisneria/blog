@@ -1,7 +1,9 @@
 <script lang="ts">
+	import type { Snippet } from 'svelte';
+
 	interface PageTitleProps {
 		title: string;
-		description?: string;
+		description?: string | Snippet;
 	}
 
 	const { title, description }: PageTitleProps = $props();
@@ -10,8 +12,10 @@
 <hgroup>
 	<h1>{title}</h1>
 
-	{#if description}
+	{#if typeof description === 'string'}
 		<p>{description}</p>
+	{:else if description}
+		<p>{@render description()}</p>
 	{/if}
 </hgroup>
 

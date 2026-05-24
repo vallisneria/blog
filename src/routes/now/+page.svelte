@@ -8,4 +8,4 @@
 	<title>Now</title>
 </svelte:head>
 
-<PageTitle title="Now." description="일상을 기록합니다." />
+<PageTitle title="Now." />
