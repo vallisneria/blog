@@ -12,6 +12,16 @@
 </div>
 
 <style>
+	.post-prose {
+		line-height: 1.8;
+	}
+
+	.post-prose :global(blockquote) {
+		margin: 0;
+		padding-inline: 0.5rem;
+		border-left: 0.5rem solid var(--blueprint);
+	}
+
 	/* {@html} 콘텐츠에는 Svelte 스코핑이 적용되지 않으므로 :global 로 선택한다. */
 	.post-prose :global(pre.shiki) {
 		padding: 1rem;
