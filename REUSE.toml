@@ -13,6 +13,10 @@ SPDX-License-Identifier = "CC-BY-4.0"
 [[annotations]]
 path = [
     "src/lib/assets/vallisneria.png",   # my profile picture
+    "static/favicon.ico",
+    "static/favicon.svg",
+    "static/favicon-96x96.png",
+    "static/apple-touch-icon.png",
     "src/lib/components/figure/assets/**"
 ]
 SPDX-FileCopyrightText = "2026 vallisneria <me@neria.link>"
