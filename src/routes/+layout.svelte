@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import LayoutFooter from '$lib/components/LayoutFooter.svelte';
 	import LayoutHeader from '$lib/components/LayoutHeader.svelte';
 	import '../app.css';
@@ -12,7 +13,7 @@
 	<link rel="shortcut icon" href="/favicon.ico" />
 	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
-	<link rel="alternate" type="application/rss+xml" title="Vallisneria" href="/rss.xml" />
+	<link rel="alternate" type="application/rss+xml" title="Vallisneria" href={resolve('/rss.xml')} />
 </svelte:head>
 
 <LayoutHeader />
