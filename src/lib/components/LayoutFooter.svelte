@@ -1,11 +1,19 @@
-<footer>
-	<dl>
-		<dt>Design</dt>
-		<dd>Inspired by <a href="https://youtu.be/WWV7bVYCu5M">Arknights</a> (&copy; Hypergryph)</dd>
+<script lang="ts">
+	import { resolve } from '$app/paths';
+</script>
 
-		<dt>Built with</dt>
-		<dd>SvelteKit &middot; mdsvex &middot; Cloudflare Pages</dd>
-	</dl>
+<footer>
+	<div>
+		Inspired by <a href="https://youtu.be/WWV7bVYCu5M">Arknights</a> (&copy; Hypergryph)
+	</div>
+
+	<nav>
+		<a href="https://sr.ht/~vallisneria">SourceHut</a>
+		<a href="https://gitlab.com/vallisneria">GitLab</a>
+		<a href="https://bakedbean.xyz/@vallis_neria" rel="me">Mastodon</a>
+		<a href={resolve('/rss.xml')}>RSS</a>
+	</nav>
+
 	<small>&copy; {new Date().getFullYear()} Vallisneria</small>
 </footer>
 
@@ -18,29 +26,17 @@
 
 		display: flex;
 		flex-direction: column;
+		gap: 0.5rem;
+	}
+
+	a {
+		color: inherit;
+	}
+
+	nav {
+		display: flex;
+		flex-direction: row;
+		flex-wrap: wrap;
 		gap: 1rem;
-	}
-
-	dl {
-		margin-block: 0;
-		display: grid;
-		grid-template-columns: max-content 1fr;
-		column-gap: 2rem;
-		row-gap: 0.25rem;
-	}
-
-	dt {
-		font-weight: bold;
-	}
-
-	dd {
-		margin: 0;
-	}
-
-	@media screen and (max-width: 500px) {
-		dl {
-			display: flex;
-			flex-direction: column;
-		}
 	}
 </style>
