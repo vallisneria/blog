@@ -42,7 +42,7 @@ svg {
 }
 
 a {
-	color: var(--accent);
+	color: inherit;
 }
 
 hr {
