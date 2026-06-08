@@ -1,5 +1,6 @@
 import { error } from '@sveltejs/kit';
 import { extractFrontmatter, markdownToHtml } from '$lib/server/markdown';
+import { getMovie, type Movie } from '$lib/server/tmdb';
 
 /** `.md` frontmatter 파싱 직후의 원본 형태. date는 YAML 파서가 Date로 줄 수 있어 `string | Date`. */
 export interface PostFrontmatter {
@@ -8,6 +9,7 @@ export interface PostFrontmatter {
 	tags?: string[];
 	draft?: boolean;
 	excerpt?: string;
+	tmdbId?: number;
 }
 
 /** 앱 전반에서 소비하는 정규화된 형태. date는 항상 `YYYY-MM-DD`, slug는 파일명에서 채워짐. */
@@ -17,6 +19,7 @@ export interface PostMeta {
 	slug: string;
 	tags?: string[];
 	excerpt?: string;
+	movie?: Movie;
 }
 
 export interface LoadedPost {
@@ -82,8 +85,10 @@ export async function loadPost(slug: string): Promise<LoadedPost> {
 	if (isHidden(frontmatter)) {
 		throw error(404, 'Post not found');
 	}
-	return {
-		html,
-		meta: normalizeFrontmatter(frontmatter, slug)
-	};
+	const meta = normalizeFrontmatter(frontmatter, slug);
+	if (frontmatter.tmdbId !== undefined) {
+		meta.movie = await getMovie(frontmatter.tmdbId, 'w342');
+	}
+
+	return { html, meta };
 }

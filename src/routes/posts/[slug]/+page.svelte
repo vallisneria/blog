@@ -1,4 +1,5 @@
 <script lang="ts">
+	import MovieCardSmall from '$lib/components/MovieCardSmall.svelte';
 	import PostProse from '$lib/components/PostProse.svelte';
 
 	let { data } = $props();
@@ -21,6 +22,10 @@
 	</header>
 
 	<hr />
+
+	{#if data.meta.movie}
+		<MovieCardSmall movie={data.meta.movie} />
+	{/if}
 
 	<PostProse html={data.html} />
 </article>
