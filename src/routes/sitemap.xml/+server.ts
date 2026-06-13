@@ -15,6 +15,7 @@ export async function GET(): Promise<Response> {
 		{ loc: `${SITE_URL}/` },
 		{ loc: `${SITE_URL}/posts` },
 		{ loc: `${SITE_URL}/about` },
+		{ loc: `${SITE_URL}/colophon` },
 		{ loc: `${SITE_URL}/now` },
 		...posts.map((post) => ({ loc: `${SITE_URL}/posts/${post.slug}`, lastmod: post.date }))
 	];

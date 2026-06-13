@@ -3,10 +3,6 @@
 </script>
 
 <footer>
-	<div>
-		Inspired by <a href="https://youtu.be/WWV7bVYCu5M">Arknights</a> (&copy; Hypergryph)
-	</div>
-
 	<nav>
 		<a href="https://sr.ht/~vallisneria">SourceHut</a>
 		<a href="https://gitlab.com/vallisneria">GitLab</a>
