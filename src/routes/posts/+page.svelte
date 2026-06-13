@@ -1,12 +1,11 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import PageTitle from '$lib/components/PageTitle.svelte';
+	import SiteMeta from '$lib/components/SiteMeta.svelte';
 	let { data } = $props();
 </script>
 
-<svelte:head>
-	<title>Posts</title>
-</svelte:head>
+<SiteMeta title="Posts" description="발리스네리아가 쓴 글 목록." />
 
 <PageTitle title="Posts." />
 

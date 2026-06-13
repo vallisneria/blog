@@ -1,10 +1,9 @@
 <script lang="ts">
 	import PageTitle from '$lib/components/PageTitle.svelte';
+	import SiteMeta from '$lib/components/SiteMeta.svelte';
 </script>
 
-<svelte:head>
-	<title>Colophon</title>
-</svelte:head>
+<SiteMeta title="Colophon" description="이 사이트가 무엇으로, 어떻게 만들어졌는지." />
 
 <PageTitle title="Colophon." />
 

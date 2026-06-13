@@ -1,13 +1,16 @@
 <script lang="ts">
 	import MovieCardSmall from '$lib/components/MovieCardSmall.svelte';
 	import PostProse from '$lib/components/PostProse.svelte';
+	import SiteMeta from '$lib/components/SiteMeta.svelte';
 
 	let { data } = $props();
 </script>
 
-<svelte:head>
-	<title>{data.meta.title}</title>
-</svelte:head>
+<SiteMeta
+	title={data.meta.title}
+	description={data.meta.excerpt ?? '발리스네리아의 블로그 글.'}
+	type="article"
+/>
 
 <article>
 	<header>

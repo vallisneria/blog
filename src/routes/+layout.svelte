@@ -2,6 +2,7 @@
 	import { resolve } from '$app/paths';
 	import LayoutFooter from '$lib/components/LayoutFooter.svelte';
 	import LayoutHeader from '$lib/components/LayoutHeader.svelte';
+	import { SITE_URL } from '$lib/config';
 	import '../app.css';
 
 	let { children } = $props();
@@ -14,6 +15,13 @@
 	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
 	<link rel="alternate" type="application/rss+xml" title="Vallisneria" href={resolve('/rss.xml')} />
+
+	<meta property="og:site_name" content="Vallisneria" />
+	<meta property="og:locale" content="ko_KR" />
+	<meta property="og:image" content={`${SITE_URL}/og.png`} />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <LayoutHeader />
