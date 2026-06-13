@@ -33,6 +33,9 @@
 <style>
 	article {
 		font-family: var(--serif);
+		min-width: 95%;
+		max-width: 45rem;
+		margin-inline: auto;
 	}
 
 	header h1 {

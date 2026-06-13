@@ -13,9 +13,7 @@
 
 <style>
 	.post-prose {
-		max-width: 40rem;
 		line-height: 1.8;
-		margin-inline: auto;
 	}
 
 	.post-prose :global(blockquote) {
