@@ -6,3 +6,42 @@
 <SiteMeta title="About" description="블로그와 글쓴이 발리스네리아에 대한 소개." />
 
 <PageTitle title="About." />
+
+<section>
+	<h2>발리스네리아에 대해</h2>
+
+	<p>어쩌구저쩌구</p>
+
+	<h3>Trajectory</h3>
+	<dl class="trajectory">
+		<dt>2010?</dt>
+		<dd>프로그래머가 되고 싶다고 생각했음</dd>
+
+		<dt>2015</dt>
+		<dd>소프트웨어 전문 특성화고등학교에 불합격 후 일반고등학교 진학</dd>
+
+		<dt>2018</dt>
+		<dd>고등학교 졸업 후 대학교 컴퓨터공학과 입학</dd>
+
+		<dt>2021</dt>
+		<dd>코로나19에 걸림</dd>
+
+		<dt>2022-2024</dt>
+		<dd>법원에서 사회복무. 이 과정에서 법학에 관심을 가졌음.</dd>
+
+		<dt>2026</dt>
+		<dd>대학교 졸업</dd>
+	</dl>
+</section>
+
+<style>
+	dl.trajectory {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 0.5rem;
+	}
+
+	.trajectory dt {
+		font-family: var(--mono);
+	}
+</style>
