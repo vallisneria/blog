@@ -1,6 +1,7 @@
 import { TMDB_TOKEN } from '$env/static/private';
 
 export interface Movie {
+	tmdbId: number;
 	title: string;
 	originalTitle: string;
 	originalLanguage: string;
@@ -50,6 +51,7 @@ export async function getMovie(
 	const resJson: TmdbResponse = await res.json();
 
 	return {
+		tmdbId,
 		title: resJson.title,
 		originalTitle: resJson.original_title,
 		originalLanguage: resJson.original_language,

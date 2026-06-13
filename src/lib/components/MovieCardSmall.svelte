@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import type { Movie } from '$lib/server/tmdb';
 
 	interface MovieCardSmallProps {
@@ -17,7 +18,11 @@
 
 	<div class="data">
 		<header>
-			<b>{movie.title}</b>
+			<b class="title">
+				<a href={`https://www.themoviedb.org/movie/${movie.tmdbId}`}>
+					{movie.title}
+				</a>
+			</b>
 			{#if movie.releaseDate}
 				<time datetime={movie.releaseDate}>({year})</time>
 			{/if}
@@ -51,6 +56,8 @@
 				{/if}
 			</dd>
 		</dl>
+
+		<a href={resolve('/colophon#tmdb')} class="tmdb">Powered by TMDB</a>
 	</div>
 </article>
 
@@ -67,7 +74,7 @@
 	}
 
 	.poster {
-		height: 130px;
+		height: 10rem;
 		display: block;
 	}
 
@@ -77,13 +84,28 @@
 
 	.data {
 		display: flex;
+		flex: 1;
 		flex-direction: column;
 		gap: 0.6rem;
 	}
 
-	b {
+	.title {
 		font-size: 1.2rem;
 		margin: 0;
+
+		overflow: hidden;
+		display: -webkit-box;
+		line-clamp: 1;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 1;
+	}
+
+	a {
+		text-decoration: inherit;
+	}
+
+	a:hover {
+		text-decoration: underline;
 	}
 
 	header {
@@ -98,5 +120,12 @@
 		grid-template-columns: auto 1fr;
 		gap: 0.6rem 1.2rem;
 		margin: 0;
+	}
+
+	.tmdb {
+		font-size: 0.7rem;
+		font-family: var(--mono);
+		opacity: 0.55;
+		margin-inline-start: auto;
 	}
 </style>
