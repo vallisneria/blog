@@ -21,3 +21,8 @@ path = [
 ]
 SPDX-FileCopyrightText = "2026 vallisneria <me@neria.link>"
 SPDX-License-Identifier = "LicenseRef-All-Rights-Reserved"
+
+[[annotations]]
+path = "static/tmdb.svg"
+SPDX-FileCopyrightText = "The Movie Database (TMDB)"
+SPDX-License-Identifier = "LicenseRef-TMDB"
