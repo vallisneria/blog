@@ -4,7 +4,7 @@
 	import SiteMeta from '$lib/components/SiteMeta.svelte';
 </script>
 
-<SiteMeta title="Vallisneria" description="법학, 소프트웨어, 그리고 읽고 본 것들에 대한 느린 기록." />
+<SiteMeta title="Vallisneria" description="Slow Notes." />
 
 <div class="home">
 	<Hero />
