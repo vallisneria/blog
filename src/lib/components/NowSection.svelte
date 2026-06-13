@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import ArrowLink from './ArrowLink.svelte';
 </script>
 
 <section class="now">
@@ -15,7 +16,7 @@
 		<p>커피 없이 살 수 없다고 알려져 있다.</p>
 
 		<div class="now-anchor">
-			<a href={resolve('/now')}>→ /now</a>
+			<ArrowLink href={resolve('/now')} arrowDirection="right">/now</ArrowLink>
 		</div>
 	</div>
 </section>
@@ -46,11 +47,6 @@
 	div.now-anchor {
 		display: flex;
 		flex-direction: row-reverse;
-		font-family: var(--mono);
-	}
-
-	a {
-		text-decoration: none;
 	}
 
 	p {

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import ArrowLink from './ArrowLink.svelte';
 	import Figure from './figure/Figure.svelte';
 
 	interface ErrorPageProps {
@@ -26,7 +27,7 @@
 
 			<p>페이지가 인덱스에서 사라진 것 같습니다.</p>
 
-			<a class="go-to-home" href={resolve('/')}>→ /home</a>
+			<ArrowLink href={resolve('/')} arrowDirection="right">/home</ArrowLink>
 		</div>
 
 		<div class="image">
@@ -40,7 +41,7 @@
 
 			<p>요청을 처리하는 중에 문제가 발생했습니다.</p>
 
-			<a class="go-to-home" href={resolve('/')}>→ /home</a>
+			<ArrowLink href={resolve('/')} arrowDirection="right">/home</ArrowLink>
 		</div>
 	</div>
 {/if}
@@ -61,12 +62,6 @@
 		flex: 1 1 0;
 		width: 100%;
 		max-width: 500px;
-	}
-
-	a.go-to-home {
-		color: inherit;
-		text-decoration: none;
-		font-family: var(--mono);
 	}
 
 	@media screen and (max-width: 500px) {
