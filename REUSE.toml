@@ -17,6 +17,7 @@ path = [
     "static/favicon.svg",
     "static/favicon-96x96.png",
     "static/apple-touch-icon.png",
+    "static/og.png",
     "src/lib/components/figure/assets/**"
 ]
 SPDX-FileCopyrightText = "2026 vallisneria <me@neria.link>"
