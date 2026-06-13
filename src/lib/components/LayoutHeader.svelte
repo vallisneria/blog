@@ -8,7 +8,6 @@
 	<nav>
 		<a href={resolve('/posts')}>Posts</a>
 		<a href={resolve('/about')}>About</a>
-		<a href={resolve('/colophon')}>Colophon</a>
 	</nav>
 </header>
 

@@ -7,6 +7,7 @@
 		<a href="https://sr.ht/~vallisneria">SourceHut</a>
 		<a href="https://gitlab.com/vallisneria">GitLab</a>
 		<a href="https://bakedbean.xyz/@vallis_neria" rel="me">Mastodon</a>
+		<a href={resolve('/colophon')}>Colophon</a>
 		<a href={resolve('/rss.xml')}>RSS</a>
 	</nav>
 
