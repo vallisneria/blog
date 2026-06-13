@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
+	import ArrowLink from '$lib/components/ArrowLink.svelte';
 	import MovieCardSmall from '$lib/components/MovieCardSmall.svelte';
 	import PostProse from '$lib/components/PostProse.svelte';
 	import SiteMeta from '$lib/components/SiteMeta.svelte';
@@ -31,6 +33,10 @@
 	{/if}
 
 	<PostProse html={data.html} />
+
+	<nav class="back">
+		<ArrowLink href={resolve('/posts')} arrowDirection="left">Posts</ArrowLink>
+	</nav>
 </article>
 
 <style>
@@ -60,5 +66,12 @@
 		font-family: var(--mono);
 		font-size: 0.8rem;
 		color: var(--accent);
+	}
+
+	.back {
+		margin-top: 3rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--blueprint);
+		font-size: 0.9rem;
 	}
 </style>
