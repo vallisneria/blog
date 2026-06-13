@@ -1,7 +1,9 @@
 <script lang="ts">
 	import Hero from '$lib/components/Hero.svelte';
-	import NowSection from '$lib/components/NowSection.svelte';
+	import RecentPost from '$lib/components/RecentPost.svelte';
 	import SiteMeta from '$lib/components/SiteMeta.svelte';
+
+	const { data } = $props();
 </script>
 
 <SiteMeta title="Vallisneria" description="Slow Notes." />
@@ -9,7 +11,7 @@
 <div class="home">
 	<Hero />
 
-	<NowSection />
+	<RecentPost posts={data.recentPosts} />
 </div>
 
 <style>
