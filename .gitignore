@@ -29,3 +29,6 @@ docs/superpowers
 .vscode/
 .idea/
 .zed/
+
+# flake
+.direnv/
