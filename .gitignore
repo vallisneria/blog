@@ -32,3 +32,6 @@ docs/superpowers
 
 # flake
 .direnv/
+
+# CI npm cache
+/.npm/
