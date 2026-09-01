@@ -29,7 +29,7 @@
 	<ul>
 		<li><a href="https://fonts.google.com/specimen/EB+Garamond">EB Garamond</a> — 본문 (OFL)</li>
 		<li>
-			<a href="https://fonts.google.com/noto/specimen/Noto+Serif+KR">Noto Serif KR</a> — 한글 본문 (OFL)
+			<a href="https://fonts.google.com/specimen/Gowun+Batang">Gowun Batang</a> — 한글 본문 (OFL)
 		</li>
 		<li><a href="https://www.ibm.com/plex/">IBM Plex Mono</a> — 코드 (OFL)</li>
 	</ul>

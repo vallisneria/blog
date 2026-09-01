@@ -1,6 +1,6 @@
 @import '@fontsource/eb-garamond';
-@import '@fontsource/noto-serif-kr';
 @import '@fontsource/ibm-plex-mono';
+@import '@fontsource/gowun-batang';
 
 *,
 *::before,
@@ -62,7 +62,7 @@ hr {
 	--grid-minor: rgba(111, 155, 200, 0.07);
 	--grid-major: rgba(111, 155, 200, 0.13);
 
-	--serif: 'EB Garamond', 'Noto Serif KR', serif;
+	--serif: 'EB Garamond', 'Gowun Batang', serif;
 	--mono: 'IBM Plex Mono', monospace;
 }
 
