@@ -8,11 +8,9 @@
 <PageTitle title="About." />
 
 <section>
-	<h2>발리스네리아에 대해</h2>
+	<p>저는 발리스네리아 입니다.</p>
 
-	<p>어쩌구저쩌구</p>
-
-	<h3>Trajectory</h3>
+	<h2>Trajectory</h2>
 	<dl class="trajectory">
 		<dt>2010?</dt>
 		<dd>프로그래머가 되고 싶다고 생각했음</dd>
@@ -38,10 +36,21 @@
 	dl.trajectory {
 		display: grid;
 		grid-template-columns: auto 1fr;
-		gap: 0.5rem;
+		gap: 0.5rem 2rem;
+	}
+
+	@media screen and (max-width: 500px) {
+		dl.trajectory {
+			grid-template-columns: 1fr;
+		}
 	}
 
 	.trajectory dt {
 		font-family: var(--mono);
+	}
+
+	dd {
+		margin: 0;
+		word-break: keep-all;
 	}
 </style>
