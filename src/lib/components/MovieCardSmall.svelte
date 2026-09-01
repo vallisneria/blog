@@ -8,7 +8,7 @@
 
 	const { movie }: MovieCardSmallProps = $props();
 
-	const year = movie.releaseDate?.split('-')[0];
+	const year = $derived(movie.releaseDate?.split('-')[0]);
 </script>
 
 <article class="container">
