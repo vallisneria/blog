@@ -24,7 +24,7 @@
 				</a>
 			</b>
 			{#if movie.releaseDate}
-				<time datetime={movie.releaseDate}>({year})</time>
+				<time class="release-date" datetime={movie.releaseDate}>({year})</time>
 			{/if}
 		</header>
 
@@ -100,6 +100,10 @@
 		-webkit-line-clamp: 1;
 	}
 
+	.release-date {
+		font-size: 0.8rem;
+	}
+
 	a {
 		text-decoration: inherit;
 	}
@@ -112,7 +116,7 @@
 		display: flex;
 		flex-direction: row;
 		gap: 0.4rem;
-		align-items: end;
+		align-items: center;
 	}
 
 	.metadata {
