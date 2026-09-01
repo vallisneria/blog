@@ -22,7 +22,7 @@ function buildRss(items: PostMeta[]): string {
 		`<link>${SITE_URL}</link>` +
 		'<description>Vallisneria blog</description>' +
 		'<language>ko-KR</language>' +
-		'<generator>https://git.sr.ht/~vallisneria/blog</generator>' +
+		'<generator>https://gitlab.com/vallisneria/blog</generator>' +
 		items.map((item) => buildRssItem(item)).join('') +
 		'</channel>' +
 		'</rss>'
