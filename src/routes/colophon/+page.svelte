@@ -15,7 +15,7 @@
 		<a href="https://shiki.style">Shiki</a>.
 	</p>
 
-	<p>소스: <a href="https://git.sr.ht/~vallisneria/blog">SourceHut</a></p>
+	<p>소스: <a href="https://gitlab.com/vallisneria/blog">GitLab</a></p>
 	<p>코드 MIT · 글 CC BY 4.0</p>
 </section>
 
