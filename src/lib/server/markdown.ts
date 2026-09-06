@@ -7,8 +7,30 @@ import remarkRehype from 'remark-rehype';
 import rehypeSanitize from 'rehype-sanitize';
 import rehypeStringify from 'rehype-stringify';
 import rehypeShiki from '@shikijs/rehype';
+import { resolveMediaUrl } from '$lib/server/media';
 
-export async function markdownToHtml<T>(md: string): Promise<{ html: string; frontmatter: T }> {
+interface HastNode {
+	tagName?: string;
+	properties?: Record<string, unknown>;
+	children?: HastNode[];
+}
+
+function rehypeResolveMedia({ slug }: { slug: string }) {
+	return (tree: unknown) => rewriteImages(tree as HastNode, slug);
+}
+
+function rewriteImages(node: HastNode, slug: string): void {
+	const src = node.properties?.src;
+	if (node.tagName === 'img' && typeof src === 'string') {
+		node.properties!.src = resolveMediaUrl(src, slug);
+	}
+	node.children?.forEach((child) => rewriteImages(child, slug));
+}
+
+export async function markdownToHtml<T>(
+	md: string,
+	slug: string
+): Promise<{ html: string; frontmatter: T }> {
 	const file = await unified()
 		.use(remarkParse)
 		.use(remarkFrontmatter)
@@ -16,6 +38,7 @@ export async function markdownToHtml<T>(md: string): Promise<{ html: string; fro
 		.use(remarkGfm)
 		.use(remarkRehype)
 		.use(rehypeSanitize)
+		.use(rehypeResolveMedia, { slug })
 		.use(rehypeShiki, { themes: { light: 'github-light', dark: 'github-dark' } })
 		.use(rehypeStringify)
 		.process(md);

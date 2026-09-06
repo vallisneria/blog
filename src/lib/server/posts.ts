@@ -31,18 +31,18 @@ export interface LoadedPost {
 // `?raw`로 마크다운 원문을 받아 markdown.ts 파이프라인에서 frontmatter/HTML로 변환한다.
 // eager: 목록 페이지에서 모든 글의 frontmatter가 즉시 필요할 때.
 // lazy: 단일 글 페이지에서 본문까지 변환할 글 하나만 로드할 때.
-const eagerPosts = import.meta.glob('/content/posts/*.md', {
+const eagerPosts = import.meta.glob('/content/posts/*/index.md', {
 	query: '?raw',
 	import: 'default',
 	eager: true
 }) as Record<string, string>;
-const lazyPosts = import.meta.glob('/content/posts/*.md', {
+const lazyPosts = import.meta.glob('/content/posts/*/index.md', {
 	query: '?raw',
 	import: 'default'
 }) as Record<string, () => Promise<string>>;
 
 function pathToSlug(path: string): string {
-	return path.split('/').pop()!.replace('.md', '');
+	return path.split('/').at(-2)!;
 }
 
 function isHidden(metadata: PostFrontmatter): boolean {
@@ -77,11 +77,11 @@ export async function getAllPosts(): Promise<PostMeta[]> {
 }
 
 export async function loadPost(slug: string): Promise<LoadedPost> {
-	const loader = lazyPosts[`/content/posts/${slug}.md`];
+	const loader = lazyPosts[`/content/posts/${slug}/index.md`];
 	if (!loader) {
 		throw error(404, 'Post not found');
 	}
-	const { html, frontmatter } = await markdownToHtml<PostFrontmatter>(await loader());
+	const { html, frontmatter } = await markdownToHtml<PostFrontmatter>(await loader(), slug);
 	if (isHidden(frontmatter)) {
 		throw error(404, 'Post not found');
 	}
