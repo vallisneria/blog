@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { asset } from '$app/paths';
 	import PageTitle from '$lib/components/PageTitle.svelte';
 	import SiteMeta from '$lib/components/SiteMeta.svelte';
 </script>
@@ -10,9 +11,15 @@
 <p>
 	<time datetime="2026-10-19T00:00:00+09:00">2026년 10월 19일 0시(KST)</time>부터 게시되는 게시물에
 	적용되는 라이선스를 변경했습니다. 생성형 AI를 제작하는 기업이 창작자의 동의 없이 저작물을 대규모로
-	활용하는 방식에 동의하지 않기 때문입니다. 2026년 10월 19일부터 게시된 글, 게시일과 관계 없이 제가
-	직접 제작한 미디어는 AI 모델의 학습, 미세 조정, 학습용 데이터셋 구축 등을 위한 이용을 허락하지
-	않습니다.
+	활용하는 방식에 동의하지 않기 때문입니다. 2026년 10월 19일부터 게시되거나 변경된 글, 게시일과
+	관계없이 제가 직접 제작한 미디어는 AI 모델의 학습, 미세 조정, 학습용 데이터셋 구축 등을 위한
+	이용을 허락하지 않습니다.
+</p>
+
+<p>
+	이 거부 의사는 <a href={asset('/robots.txt')}>robots.txt</a>에도 기계가 읽을 수 있는 형태로
+	표시되어 있습니다. robots.txt에 명시되지 않은 수집 도구나, 제3자가 수집한 데이터셋 등 다른 경로를
+	통한 이용에도 이 조건은 동일하게 적용됩니다.
 </p>
 
 <section>
