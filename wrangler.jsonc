@@ -1,15 +1,15 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "vallisneria-blog",
-  "compatibility_date": "2026-10-18",
-  "assets": {
-    "directory": "./build",
-    // 없는 경로는 사전 렌더링된 404.html을 404 상태로 응답한다.
-    "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
-  },
-  // *.workers.dev 주소와 버전별 미리보기 주소를 노출하지 않는다.
-  "workers_dev": false,
-  "preview_urls": false,
-  "send_metrics": false
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "vallisneria-blog",
+	"compatibility_date": "2026-10-18",
+	"assets": {
+		"directory": "./build",
+		// 없는 경로는 사전 렌더링된 404.html을 404 상태로 응답한다.
+		"not_found_handling": "404-page",
+		"html_handling": "auto-trailing-slash"
+	},
+	// *.workers.dev 주소와 버전별 미리보기 주소를 노출하지 않는다.
+	"workers_dev": false,
+	"preview_urls": false,
+	"send_metrics": false
 }
