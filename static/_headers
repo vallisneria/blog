@@ -1,14 +1,20 @@
-# 해시된 번들
-/_app/immutable/*
-  Cache-Control: public, max-age=31536000, immutable
+# 여러 규칙에 매칭되면 같은 헤더 값이 쉼표로 이어 붙으므로,
+# 아래 규칙들은 `! Cache-Control`로 기본값을 떼어낸 뒤 다시 지정한다.
 
-# HTML 페이지
+# HTML 페이지 (기본값)
 /*
   Cache-Control: public, max-age=0, must-revalidate
 
+# 해시된 번들
+/_app/immutable/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
 # RSS / 사이트맵
 /rss.xml
+  ! Cache-Control
   Cache-Control: public, max-age=3600
 
 /sitemap.xml
+  ! Cache-Control
   Cache-Control: public, max-age=3600
