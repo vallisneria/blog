@@ -8,7 +8,6 @@
 		"not_found_handling": "404-page",
 		"html_handling": "auto-trailing-slash"
 	},
-	"routes": [{ "pattern": "neria.link", "custom_domain": true }],
 	// *.workers.dev 주소와 버전별 미리보기 주소를 노출하지 않는다.
 	"workers_dev": false,
 	"preview_urls": false
