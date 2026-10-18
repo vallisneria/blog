@@ -40,7 +40,8 @@
 		"typescript": "^6.0.2",
 		"typescript-eslint": "^8.58.1",
 		"unified": "^11.0.5",
-		"vite": "^8.0.7"
+		"vite": "^8.0.7",
+		"wrangler": "^4.151.1"
 	},
 	"dependencies": {
 		"@fontsource/eb-garamond": "^5.2.7",

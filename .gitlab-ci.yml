@@ -27,4 +27,4 @@ deploy:
   rules:
     - if: $CI_COMMIT_BRANCH == 'main'
   script:
-    - npx wrangler pages deploy build --project-name=vallisneria-blog --branch=main
+    - npx wrangler deploy

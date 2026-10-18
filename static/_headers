@@ -12,10 +12,3 @@
 
 /sitemap.xml
   Cache-Control: public, max-age=3600
-
-# pages.dev 사이트 설정
-https://:project.pages.dev/*
-    X-Robots-Tag: noindex
-
-https://:version.:project.pages.dev/*
-    X-Robots-Tag: noindex
