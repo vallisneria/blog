@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
+	import ArrowLink from '$lib/components/ArrowLink.svelte';
 	import PageTitle from '$lib/components/PageTitle.svelte';
 	import SiteMeta from '$lib/components/SiteMeta.svelte';
 </script>
@@ -9,14 +11,14 @@
 
 <section>
 	<h2>Built with</h2>
-	<p>
-		<a href="https://svelte.dev">SvelteKit</a>으로 만들고 정적 사이트로 빌드. 마크다운은
-		<a href="https://unifiedjs.com">unified</a>(remark·rehype), 코드 하이라이팅은
-		<a href="https://shiki.style">Shiki</a>.
-	</p>
 
-	<p>소스: <a href="https://gitlab.com/vallisneria/blog">GitLab</a></p>
-	<p>코드 MIT · 글 CC BY 4.0</p>
+	<p>SvelteKit</p>
+</section>
+
+<section>
+	<h2>License</h2>
+
+	<ArrowLink href={resolve('/license')}>/License</ArrowLink>
 </section>
 
 <section>

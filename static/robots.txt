@@ -1,4 +1,18 @@
 User-agent: *
+Disallow: /
+
+# Well-Known Search Engine
+User-Agent: Googlebot
+User-Agent: Googlebot-image
+User-Agent: Bingbot
+User-Agent: DuckDuckBot
+User-Agent: Yeti
+User-Agent: Daumoa
+User-Agent: Baiduspider
+User-Agent: YandexBot
+User-Agent: Twitterbot
+User-Agent: facebookexternalhit
+User-Agent: Slackbot
 Allow: /
 
 Sitemap: https://neria.link/sitemap.xml
