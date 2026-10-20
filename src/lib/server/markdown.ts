@@ -4,7 +4,7 @@ import remarkParse from 'remark-parse';
 import remarkFrontmatter from 'remark-frontmatter';
 import remarkParseFrontmatter from 'remark-parse-frontmatter';
 import remarkRehype from 'remark-rehype';
-import rehypeSanitize from 'rehype-sanitize';
+import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import rehypeStringify from 'rehype-stringify';
 import rehypeShiki from '@shikijs/rehype';
 import { resolveMediaUrl } from '$lib/server/media';
@@ -37,7 +37,9 @@ export async function markdownToHtml<T>(
 		.use(remarkParseFrontmatter)
 		.use(remarkGfm)
 		.use(remarkRehype)
-		.use(rehypeSanitize)
+		// DOM clobbering 방지용 id 접두사(user-content-)는 remarkRehype가 각주 id와 href에 함께 붙인다.
+		// rehypeSanitize까지 붙이면 id에만 한 번 더 붙어 각주 링크가 깨지므로 여기서는 끈다.
+		.use(rehypeSanitize, { ...defaultSchema, clobberPrefix: '' })
 		.use(rehypeResolveMedia, { slug })
 		.use(rehypeShiki, { themes: { light: 'github-light', dark: 'github-dark' } })
 		.use(rehypeStringify)
