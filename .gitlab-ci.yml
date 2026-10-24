@@ -1,22 +1,27 @@
-image: node:24
+image: nixos/nix:2.35.4
 
 variables:
-  npm_config_cache: '$CI_PROJECT_DIR/.npm'
+  NIX_CONFIG: 'experimental-features = nix-command flakes'
+  PNPM_STORE_DIR: '$CI_PROJECT_DIR/.pnpm-store'
 
 cache:
   key:
-    files: [package-lock.json]
-  paths: [.npm]
+    files: [pnpm-lock.yaml]
+  paths: [.pnpm-store]
+
+default:
+  before_script:
+    - eval "$(nix print-dev-env)"
+    - pnpm install --frozen-lockfile
 
 stages: [verify, deploy]
 
 verify:
   stage: verify
   script:
-    - npm ci
-    - npm run lint
-    - npm run check
-    - npm run build
+    - pnpm run lint
+    - pnpm run check
+    - pnpm run build
   artifacts:
     paths: [build]
     expire_in: 1 hour
@@ -27,4 +32,4 @@ deploy:
   rules:
     - if: $CI_COMMIT_BRANCH == 'main'
   script:
-    - npx wrangler deploy
+    - pnpm exec wrangler deploy

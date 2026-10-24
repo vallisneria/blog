@@ -33,5 +33,5 @@ docs/superpowers
 # flake
 .direnv/
 
-# CI npm cache
-/.npm/
+# pnpm store
+/.pnpm-store/

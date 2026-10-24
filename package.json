@@ -2,7 +2,11 @@
 	"name": "blog",
 	"private": true,
 	"version": "0.0.1",
+	"packageManager": "pnpm@11.27.0",
 	"type": "module",
+	"engines": {
+		"node": ">=24"
+	},
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",

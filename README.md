@@ -9,7 +9,8 @@
 ## 빌드 방법
 
 ```sh
-npm run build
+pnpm install
+pnpm run build
 
 # build/ 디렉토리에 빌드 결과물이 들어감
 ls build/
