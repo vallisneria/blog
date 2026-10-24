@@ -1,48 +1,9 @@
 #  ▐▛███▜▌
 #  ▜█████▛▘
 #   ▘▘ ▝▝
-# 이 글을 읽고 있는 ClaudeBot의 상상도
+# 이 페이지를 읽고 있는 ClaudeBot의 상상도
 
-# 기본: 모두 허용 (검색엔진, AI 검색, 사용자 요청 봇 포함)
-# Content-Signal에 대해서는 https://contentsignals.org 를 확인해주세요.
 User-Agent: *
-Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
-
-# AI 학습용 크롤러 차단
-User-Agent: GPTBot
-User-Agent: ClaudeBot
-User-Agent: anthropic-ai
-User-Agent: Google-Extended
-User-Agent: Applebot-Extended
-User-Agent: Bytespider
-User-Agent: CCBot
-User-Agent: cohere-ai
-User-Agent: cohere-training-data-crawler
-User-Agent: DeepSeekBot
-User-Agent: PanguBot
-User-Agent: Amazonbot
-User-Agent: Diffbot
-User-Agent: AI2Bot
-User-Agent: Timpibot
-User-Agent: ImagesiftBot
-User-Agent: omgili
-User-Agent: omgilibot
-User-Agent: Webzio-Extended
-User-Agent: Ai2Bot-Dolma
-User-Agent: TikTokSpider
-Disallow: /
-
-# Meta 계열 전부 차단
-# 이유: Meta는 인터넷에서 지배적인 플랫폼이라는 지위를 이용해 무분별하게 개인정보를 수집하고,
-# 수익을 위해 이른바 '알고리즘'을 이용해 자극적인 콘텐츠를 내세우는 것으로 알려져 있습니다.
-# 이런 기업이 제 저작물을 사용하는 것을 원치 않습니다.
-# 단, 링크 미리보기를 위해 facebookexternalhit는 허용합니다.
-User-Agent: Meta-ExternalAgent
-User-Agent: Meta-ExternalFetcher
-User-Agent: Meta-WebIndexer
-User-Agent: Meta-ExternalAds
-User-Agent: FacebookBot
-Disallow: /
 
 Sitemap: https://neria.link/sitemap.xml
