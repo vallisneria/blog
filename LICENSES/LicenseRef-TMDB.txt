@@ -1,0 +1,5 @@
+The TMDB logo is a trademark of The Movie Database (TMDB).
+
+It is included in this repository solely for attribution purposes,
+in accordance with TMDB's logo and attribution guidelines:
+https://www.themoviedb.org/about/logos-attribution
