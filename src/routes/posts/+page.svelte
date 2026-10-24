@@ -43,4 +43,8 @@
 		width: 20%;
 		min-width: 6rem;
 	}
+
+	time {
+		font-family: var(--mono);
+	}
 </style>
