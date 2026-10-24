@@ -1,37 +1,45 @@
 {
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-  };
+  inputs.nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0";
 
   outputs =
-    { self, nixpkgs }:
+    { self, ... }@inputs:
     let
-      systems = [
-        "aarch64-darwin"
-        "x86_64-darwin"
-        "aarch64-linux"
+      inherit (inputs.nixpkgs) lib;
+
+      supportedSystems = [
         "x86_64-linux"
+        "aarch64-linux"
+        "aarch64-darwin"
       ];
-      forAllSystems = nixpkgs.lib.genAttrs systems;
+
+      forEachSupportedSystem =
+        f:
+        lib.genAttrs supportedSystems (
+          system:
+          f {
+            inherit system;
+            pkgs = import inputs.nixpkgs {
+              inherit system;
+              config.allowUnfree = true;
+            };
+          }
+        );
     in
     {
-      devShells = forAllSystems (
-        system:
-        let
-          pkgs = nixpkgs.legacyPackages.${system};
-        in
+      devShells = forEachSupportedSystem (
+        { pkgs, system }:
         {
-          default = pkgs.mkShell {
-            packages = [
-              pkgs.nodejs_24
-              pkgs.reuse
+          default = pkgs.mkShellNoCC {
+            packages = with pkgs; [
+              self.formatter.${system}
+              nodejs_24
+              pnpm
+              reuse
             ];
-
-            shellHook = ''
-              echo "node $(node --version) / npm $(npm --version)"
-            '';
           };
         }
       );
+
+      formatter = forEachSupportedSystem ({ pkgs, ... }: pkgs.nixfmt);
     };
 }
