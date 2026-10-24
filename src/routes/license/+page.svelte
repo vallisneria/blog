@@ -47,7 +47,9 @@
 <section>
 	<h2>이 블로그의 소스 코드</h2>
 
-	<p>소스 코드와 라이선스 표기를 정리하고 있으며, 추후 공개할 예정입니다.</p>
+	<p>
+		<a href="https://gitlab.com/vallisneria/blog">GitLab</a>에 공개되어 있습니다.
+	</p>
 </section>
 
 <section>

@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import ArrowLink from '$lib/components/ArrowLink.svelte';
 	import PageTitle from '$lib/components/PageTitle.svelte';
 	import SiteMeta from '$lib/components/SiteMeta.svelte';
 </script>
@@ -16,9 +15,11 @@
 </section>
 
 <section>
-	<h2>License</h2>
+	<h2>라이선스</h2>
 
-	<ArrowLink href={resolve('/license')}>/License</ArrowLink>
+	<p>
+		<a href={resolve('/license')}>License</a> 페이지를 확인해주세요.
+	</p>
 </section>
 
 <section>
