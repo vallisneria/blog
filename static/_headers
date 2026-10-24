@@ -4,6 +4,10 @@
 # HTML 페이지 (기본값)
 /*
   Cache-Control: public, max-age=0, must-revalidate
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: frame-ancestors 'none'
 
 # 해시된 번들
 /_app/immutable/*
