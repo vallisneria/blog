@@ -17,7 +17,10 @@ export async function GET(): Promise<Response> {
 		{ loc: `${SITE_URL}/about` },
 		{ loc: `${SITE_URL}/colophon` },
 		{ loc: `${SITE_URL}/license` },
-		...posts.map((post) => ({ loc: `${SITE_URL}/posts/${post.slug}`, lastmod: post.date }))
+		...posts.map((post) => ({
+			loc: `${SITE_URL}/posts/${post.slug}`,
+			lastmod: post.publishedAt.toISOString()
+		}))
 	];
 
 	return new Response(buildSitemap(urls), {

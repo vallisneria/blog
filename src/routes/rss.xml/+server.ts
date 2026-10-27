@@ -14,11 +14,6 @@ export async function GET() {
 	});
 }
 
-// 한국 시간으로 자정
-function toPubDate(date: string): Date {
-	return new Date(`${date}T00:00:00+09:00`);
-}
-
 function buildFeed(posts: PostMeta[]): RssFeed.Feed<Date> {
 	return {
 		title: 'Vallisneria',
@@ -28,7 +23,7 @@ function buildFeed(posts: PostMeta[]): RssFeed.Feed<Date> {
 		copyright: `${SITE_URL}/license`,
 		generator: 'https://gitlab.com/vallisneria/blog',
 		// 빌드 시각 대신 가장 최근 글의 날짜를 써서, 글이 바뀌지 않으면 피드도 바뀌지 않게 한다.
-		lastBuildDate: posts[0] && toPubDate(posts[0].date),
+		lastBuildDate: posts[0]?.publishedAt,
 		atom: {
 			links: [{ href: `${SITE_URL}/rss.xml`, rel: 'self', type: 'application/rss+xml' }]
 		},
@@ -43,7 +38,7 @@ function buildItem(post: PostMeta): RssFeed.Item<Date> {
 		title: post.title,
 		link: href,
 		guid: { value: href, isPermaLink: true },
-		pubDate: toPubDate(post.date),
+		pubDate: post.publishedAt,
 		description: post.excerpt,
 		categories: post.tags?.map((tag) => ({ name: tag }))
 	};

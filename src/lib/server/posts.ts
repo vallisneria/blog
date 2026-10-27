@@ -2,20 +2,20 @@ import { error } from '@sveltejs/kit';
 import { extractFrontmatter, markdownToHtml } from '$lib/server/markdown';
 import { getMovie, type Movie } from '$lib/server/tmdb';
 
-/** `.md` frontmatter 파싱 직후의 원본 형태. date는 YAML 파서가 Date로 줄 수 있어 `string | Date`. */
+/** `.md` frontmatter 파싱 직후의 원본 형태. 파서(yaml, core 스키마)는 date를 항상 문자열로 준다. */
 export interface PostFrontmatter {
 	title: string;
-	date: string | Date;
+	date: string;
 	tags?: string[];
 	draft?: boolean;
 	excerpt?: string;
 	tmdbId?: number;
 }
 
-/** 앱 전반에서 소비하는 정규화된 형태. date는 항상 `YYYY-MM-DD`, slug는 파일명에서 채워짐. */
+/** 앱 전반에서 소비하는 정규화된 형태. slug는 파일명에서 채워짐. 화면 표시는 `$lib/date`의 formatDate로. */
 export interface PostMeta {
 	title: string;
-	date: string;
+	publishedAt: Date;
 	slug: string;
 	tags?: string[];
 	excerpt?: string;
@@ -41,6 +41,9 @@ const lazyPosts = import.meta.glob('/content/posts/*/index.md', {
 	import: 'default'
 }) as Record<string, () => Promise<string>>;
 
+// 시간대가 빠지면 빌드 머신 시간대(CI는 UTC)로 해석되므로 오프셋까지 반드시 요구한다.
+const DATETIME_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/;
+
 function pathToSlug(path: string): string {
 	return path.split('/').at(-2)!;
 }
@@ -51,12 +54,14 @@ function isHidden(metadata: PostFrontmatter): boolean {
 }
 
 export function normalizeFrontmatter(frontmatter: PostFrontmatter, slug: string): PostMeta {
-	// YAML 파서가 날짜를 Date로 줄 수도, string으로 줄 수도 있어 어느 쪽이든 앞 10자(YYYY-MM-DD)만 취함.
-	const isoString =
-		frontmatter.date instanceof Date ? frontmatter.date.toISOString() : frontmatter.date;
+	if (typeof frontmatter.date !== 'string' || !DATETIME_RE.test(frontmatter.date)) {
+		throw new Error(
+			`date는 시간대까지 적어야 합니다 (예: 2026-05-01T21:30+09:00): ${frontmatter.date} (글: ${slug})`
+		);
+	}
 	return {
 		title: frontmatter.title,
-		date: isoString.slice(0, 10),
+		publishedAt: new Date(frontmatter.date),
 		slug,
 		tags: frontmatter.tags,
 		excerpt: frontmatter.excerpt
@@ -70,10 +75,15 @@ export async function getAllPosts(): Promise<PostMeta[]> {
 			slug: pathToSlug(path)
 		}))
 	);
-	return parsed
-		.filter(({ frontmatter }) => !isHidden(frontmatter))
-		.map(({ frontmatter, slug }) => normalizeFrontmatter(frontmatter, slug))
-		.sort((a, b) => b.date.localeCompare(a.date));
+	return (
+		parsed
+			.filter(({ frontmatter }) => !isHidden(frontmatter))
+			.map(({ frontmatter, slug }) => normalizeFrontmatter(frontmatter, slug))
+			// 같은 시각이면 slug 역순으로 고정해 빌드마다 순서가 바뀌지 않게 한다.
+			.sort(
+				(a, b) => b.publishedAt.getTime() - a.publishedAt.getTime() || b.slug.localeCompare(a.slug)
+			)
+	);
 }
 
 export async function loadPost(slug: string): Promise<LoadedPost> {

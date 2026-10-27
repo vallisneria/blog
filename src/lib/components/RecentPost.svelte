@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { formatDate } from '$lib/date';
 	import type { PostMeta } from '$lib/server/posts';
 
 	interface RecentPostProps {
@@ -25,7 +26,7 @@
 			{#each posts as post (post.slug)}
 				<tr>
 					<td class="date">
-						<time datetime={post.date}>{post.date}</time>
+						<time datetime={post.publishedAt.toISOString()}>{formatDate(post.publishedAt)}</time>
 					</td>
 					<td class="title">
 						<a href={resolve(`/posts/${post.slug}`)}>{post.title}</a>

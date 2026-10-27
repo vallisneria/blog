@@ -2,6 +2,7 @@
 	import { resolve } from '$app/paths';
 	import PageTitle from '$lib/components/PageTitle.svelte';
 	import SiteMeta from '$lib/components/SiteMeta.svelte';
+	import { formatDate } from '$lib/date';
 	let { data } = $props();
 </script>
 
@@ -20,7 +21,7 @@
 		{#each data.posts as post (post.slug)}
 			<tr>
 				<td class="date">
-					<time datetime={post.date}>{post.date}</time>
+					<time datetime={post.publishedAt.toISOString()}>{formatDate(post.publishedAt)}</time>
 				</td>
 				<td>
 					<a href={resolve(`/posts/${post.slug}`)}>{post.title}</a>

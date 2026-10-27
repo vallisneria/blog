@@ -4,6 +4,7 @@
 	import MovieCardSmall from '$lib/components/MovieCardSmall.svelte';
 	import PostProse from '$lib/components/PostProse.svelte';
 	import SiteMeta from '$lib/components/SiteMeta.svelte';
+	import { formatDateTime } from '$lib/date';
 
 	let { data } = $props();
 </script>
@@ -17,7 +18,9 @@
 <article>
 	<header>
 		<h1>{data.meta.title}</h1>
-		<time datetime={data.meta.date}>{data.meta.date}</time>
+		<time datetime={data.meta.publishedAt.toISOString()}>
+			{formatDateTime(data.meta.publishedAt)}
+		</time>
 
 		<div class="tag-container">
 			{#each data.meta.tags ?? [] as tag (tag)}
