@@ -40,10 +40,12 @@
 
 <section>
 	<h2>Credit</h2>
-	<div id="tmdb">
+
+	<section>
+		<h3>TMDB</h3>
 		<img class="tmdb-logo" src="/tmdb.svg" alt="The Movie Database (TMDB)" />
 		<p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
-	</div>
+	</section>
 </section>
 
 <style>
