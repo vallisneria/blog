@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import { resolve, asset } from '$app/paths';
 	import PageTitle from '$lib/components/PageTitle.svelte';
 	import SiteMeta from '$lib/components/SiteMeta.svelte';
 </script>
@@ -41,9 +41,9 @@
 <section>
 	<h2>Credit</h2>
 
-	<section>
+	<section id="tmdb">
 		<h3>TMDB</h3>
-		<img class="tmdb-logo" src="/tmdb.svg" alt="The Movie Database (TMDB)" />
+		<img class="tmdb-logo" src={asset('/tmdb.svg')} alt="The Movie Database (TMDB)" />
 		<p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
 	</section>
 </section>
