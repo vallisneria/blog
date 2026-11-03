@@ -29,8 +29,6 @@
 		</div>
 	</header>
 
-	<hr />
-
 	{#if data.meta.movie}
 		<MovieCardSmall movie={data.meta.movie} />
 	{/if}
@@ -48,6 +46,19 @@
 		min-width: 95%;
 		max-width: 45rem;
 		margin-inline: auto;
+
+		display: flex;
+		flex-direction: column;
+		gap: 3rem;
+	}
+
+	header {
+		background-color: var(--bg);
+		padding: 1rem;
+
+		border-width: 3px;
+		border-color: var(--ink);
+		border-style: double;
 	}
 
 	header h1 {
