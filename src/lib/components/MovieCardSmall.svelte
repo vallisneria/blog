@@ -69,8 +69,6 @@
 
 		border: 1px solid var(--blueprint);
 		padding: 0.8rem;
-
-		background-color: var(--bg);
 	}
 
 	.poster {
