@@ -57,7 +57,7 @@
 		padding: 1rem;
 
 		border-width: 3px;
-		border-color: var(--ink);
+		border-color: var(--blueprint);
 		border-style: double;
 	}
 
