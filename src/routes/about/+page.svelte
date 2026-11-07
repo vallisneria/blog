@@ -1,6 +1,7 @@
 <script lang="ts">
 	import PageTitle from '$lib/components/PageTitle.svelte';
 	import SiteMeta from '$lib/components/SiteMeta.svelte';
+	import avatar from '$lib/assets/vallisneria.png';
 </script>
 
 <SiteMeta title="About" description="블로그와 글쓴이 발리스네리아에 대한 소개." />
@@ -8,8 +9,18 @@
 <PageTitle title="About." />
 
 <section>
-	<p>저는 발리스네리아 입니다.</p>
+	<img
+		class="profile-pic"
+		src={avatar}
+		alt="발리스네리아의 프로필 사진. 웃는 얼굴이 그려진 연두색 잎사귀 캐릭터."
+		width="450"
+		height="450"
+	/>
 
+	<p>저는 발리스네리아입니다.</p>
+</section>
+
+<section>
 	<h2>Trajectory</h2>
 	<dl class="trajectory">
 		<dt>2010?</dt>
@@ -33,6 +44,12 @@
 </section>
 
 <style>
+	.profile-pic {
+		display: block;
+		width: 6rem;
+		height: auto;
+	}
+
 	dl.trajectory {
 		display: grid;
 		grid-template-columns: auto 1fr;
