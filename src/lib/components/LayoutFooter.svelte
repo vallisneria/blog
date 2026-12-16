@@ -4,7 +4,7 @@
 
 <footer>
 	<nav>
-		<a href="https://gitlab.com/vallisneria">GitLab</a>
+		<a href="https://github.com/vallisneria">GitHub</a>
 		<a href="https://bakedbean.xyz/@vallis_neria" rel="me">Mastodon</a>
 		<a href={resolve('/colophon')}>Colophon</a>
 		<a href={resolve('/license')}>License</a>
