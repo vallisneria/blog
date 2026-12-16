@@ -28,6 +28,8 @@ jobs:
           pnpm run check
           pnpm run build
           CI
+        env:
+          TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
       - name: Upload verified build
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v7
